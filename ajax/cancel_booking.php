@@ -2,6 +2,12 @@
 require('../admin/inc/db_config.php');
 require('../admin/inc/essentials.php');
 
+session_start();
+if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) {
+    echo 0;
+    exit;
+}
+
 $response = 0; // Default to failure
 
 if (isset($_POST['payment_id'])) {
